@@ -1,0 +1,288 @@
+<%- include('partials/header') %>
+
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="list-group">
+                <a href="?tab=dashboard" class="list-group-item list-group-item-action <%= activeTab === 'dashboard' ? 'active' : '' %>">
+                    Dashboard
+                </a>
+                <a href="?tab=services" class="list-group-item list-group-item-action <%= activeTab === 'services' ? 'active' : '' %>">
+                    Services
+                </a>
+                <a href="?tab=projects" class="list-group-item list-group-item-action <%= activeTab === 'projects' ? 'active' : '' %>">
+                    Projects
+                </a>
+                <a href="?tab=photos" class="list-group-item list-group-item-action <%= activeTab === 'photos' ? 'active' : '' %>">
+                    Photos
+                </a>
+                <a href="?tab=messages" class="list-group-item list-group-item-action <%= activeTab === 'messages' ? 'active' : '' %>">
+                    Messages
+                </a>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <!-- Dashboard Tab -->
+            <% if (activeTab === 'dashboard') { %>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="card text-white bg-primary">
+                            <div class="card-body">
+                                <h5 class="card-title">Services</h5>
+                                <h2><%= services.length %></h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card text-white bg-success">
+                            <div class="card-body">
+                                <h5 class="card-title">Projects</h5>
+                                <h2><%= projects.length %></h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card text-white bg-info">
+                            <div class="card-body">
+                                <h5 class="card-title">Photos</h5>
+                                <h2><%= photos.length %></h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <% } %>
+
+            <!-- Services Tab -->
+            <% if (activeTab === 'services') { %>
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h4>Manage Services</h4>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addServiceModal">Add Service</button>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Title</th>
+                                        <th>Description</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% services.forEach(service => { %>
+                                    <tr>
+                                        <td><%= service.title %></td>
+                                        <td><%= service.description %></td>
+                                        <td>
+                                            <form action="/admin/services/<%= service._id %>?_method=DELETE" method="POST" class="d-inline">
+                                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    <% }) %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            <% } %>
+
+            <!-- Projects Tab -->
+            <% if (activeTab === 'projects') { %>
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h4>Manage Projects</h4>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addProjectModal">Add Project</button>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <% projects.forEach(project => { %>
+                            <div class="col-md-6 mb-3">
+                                <div class="card">
+                                    <% if (project.image) { %>
+                                    <img src="<%= project.image %>" class="card-img-top" style="height: 200px; object-fit: cover;">
+                                    <% } %>
+                                    <div class="card-body">
+                                        <h5><%= project.name %></h5>
+                                        <p><%= project.description %></p>
+                                        <form action="/admin/projects/<%= project._id %>?_method=DELETE" method="POST">
+                                            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                            <% }) %>
+                        </div>
+                    </div>
+                </div>
+            <% } %>
+
+            <!-- Photos Tab -->
+            <% if (activeTab === 'photos') { %>
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h4>Manage Photos</h4>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addPhotoModal">Upload Photo</button>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <% photos.forEach(photo => { %>
+                            <div class="col-md-3 mb-3">
+                                <div class="card">
+                                    <img src="<%= photo.path %>" class="card-img-top" style="height: 150px; object-fit: cover;">
+                                    <div class="card-body">
+                                        <p class="small"><%= photo.title %></p>
+                                        <form action="/admin/photos/<%= photo._id %>?_method=DELETE" method="POST">
+                                            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                            <% }) %>
+                        </div>
+                    </div>
+                </div>
+            <% } %>
+
+            <!-- Messages Tab -->
+            <% if (activeTab === 'messages') { %>
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Contact Messages</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Message</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% contacts.forEach(contact => { %>
+                                    <tr>
+                                        <td><%= contact.name %></td>
+                                        <td><%= contact.email %></td>
+                                        <td><%= contact.message %></td>
+                                        <td><%= new Date(contact.createdAt).toLocaleDateString() %></td>
+                                    </tr>
+                                    <% }) %>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</div>
+
+<!-- Add Service Modal -->
+<div class="modal fade" id="addServiceModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add Service</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form action="/admin/services" method="POST">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Title</label>
+                        <input type="text" name="title" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea name="description" class="form-control" rows="3" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Icon (Bootstrap Icon name)</label>
+                        <input type="text" name="icon" class="form-control" value="code">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Service</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Add Project Modal -->
+<div class="modal fade" id="addProjectModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add Project</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form action="/admin/projects" method="POST" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Project Name</label>
+                        <input type="text" name="name" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea name="description" class="form-control" rows="3" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Project Link (optional)</label>
+                        <input type="url" name="link" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Technologies (comma-separated)</label>
+                        <input type="text" name="technologies" class="form-control" placeholder="Node.js, MongoDB, React">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Project Image</label>
+                        <input type="file" name="image" class="form-control" accept="image/*">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Project</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Add Photo Modal -->
+<div class="modal fade" id="addPhotoModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Upload Photo</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form action="/admin/photos" method="POST" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Photo Title</label>
+                        <input type="text" name="title" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Category</label>
+                        <input type="text" name="category" class="form-control" value="general">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Select Photo</label>
+                        <input type="file" name="photo" class="form-control" accept="image/*" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Upload</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

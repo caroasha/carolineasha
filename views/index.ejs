@@ -1,0 +1,145 @@
+<%- include('partials/header') %>
+
+<!-- Hero Section -->
+<section class="hero py-5" style="background: linear-gradient(135deg, #d63384, #ff6b9d);">
+    <div class="container text-center text-white">
+        <h1 class="display-4">Caroline Asha</h1>
+        <p class="lead">Creative Developer & Tech Enthusiast</p>
+        <div class="social-links mt-3">
+            <a href="https://facebook.com/TashaCruize" class="text-white me-3" target="_blank"><i class="bi bi-facebook"></i></a>
+            <a href="https://instagram.com/tasha_cruize" class="text-white me-3" target="_blank"><i class="bi bi-instagram"></i></a>
+            <a href="https://wa.me/254768890126" class="text-white me-3" target="_blank"><i class="bi bi-whatsapp"></i></a>
+            <a href="mailto:carolineashaesekon@gmail.com" class="text-white"><i class="bi bi-envelope"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-4" style="color: #d63384;">My Services</h2>
+        <div class="row">
+            <% if (services && services.length) { %>
+                <% services.forEach(service => { %>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-<%= service.icon %> display-4" style="color: #d63384;"></i>
+                            <h5 class="card-title mt-3"><%= service.title %></h5>
+                            <p class="card-text"><%= service.description %></p>
+                        </div>
+                    </div>
+                </div>
+                <% }) %>
+            <% } else { %>
+                <div class="col-12 text-center text-muted">
+                    <p>No services added yet. Please check back later.</p>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects" class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-4" style="color: #d63384;">Featured Projects</h2>
+        <div class="row">
+            <% if (projects && projects.length) { %>
+                <% projects.forEach(project => { %>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <% if (project.image) { %>
+                        <img src="<%= project.image %>" class="card-img-top" alt="<%= project.name %>">
+                        <% } %>
+                        <div class="card-body">
+                            <h5 class="card-title"><%= project.name %></h5>
+                            <p class="card-text"><%= project.description %></p>
+                            <% if (project.link) { %>
+                            <a href="<%= project.link %>" class="btn" style="background-color: #d63384; color: white;" target="_blank">View Project</a>
+                            <% } %>
+                        </div>
+                        <div class="card-footer">
+                            <% if (project.technologies && project.technologies.length) { %>
+                                <% project.technologies.forEach(tech => { %>
+                                <span class="badge me-1" style="background-color: #d63384;"><%= tech %></span>
+                                <% }) %>
+                            <% } %>
+                        </div>
+                    </div>
+                </div>
+                <% }) %>
+            <% } else { %>
+                <div class="col-12 text-center text-muted">
+                    <p>No projects added yet. Please check back later.</p>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</section>
+
+<!-- Gallery Section -->
+<section id="gallery" class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-4" style="color: #d63384;">Photo Gallery</h2>
+        <div class="row">
+            <% if (photos && photos.length) { %>
+                <% photos.forEach(photo => { %>
+                <div class="col-md-3 mb-3">
+                    <a href="<%= photo.path %>" data-lightbox="gallery" data-title="<%= photo.title %>">
+                        <img src="<%= photo.path %>" class="img-fluid rounded" alt="<%= photo.title %>">
+                    </a>
+                </div>
+                <% }) %>
+            <% } else { %>
+                <div class="col-12 text-center text-muted">
+                    <p>No photos added yet. Please check back later.</p>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-4" style="color: #d63384;">Contact Me</h2>
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Contact Information</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="bi bi-envelope me-2" style="color: #d63384;"></i> carolineashaesekon@gmail.com</li>
+                            <li class="mb-2"><i class="bi bi-phone me-2" style="color: #d63384;"></i> 0768890126</li>
+                            <li class="mb-2"><i class="bi bi-whatsapp me-2" style="color: #d63384;"></i> +254768890126</li>
+                            <li class="mb-2"><i class="bi bi-facebook me-2" style="color: #d63384;"></i> Tasha Cruize</li>
+                            <li class="mb-2"><i class="bi bi-instagram me-2" style="color: #d63384;"></i> @tasha_cruize</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Send Message</h5>
+                        <form action="/contact" method="POST">
+                            <div class="mb-3">
+                                <input type="text" class="form-control" name="name" placeholder="Your Name" required>
+                            </div>
+                            <div class="mb-3">
+                                <input type="email" class="form-control" name="email" placeholder="Your Email" required>
+                            </div>
+                            <div class="mb-3">
+                                <textarea class="form-control" name="message" rows="4" placeholder="Your Message" required></textarea>
+                            </div>
+                            <button type="submit" class="btn" style="background-color: #d63384; color: white;">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<%- include('partials/footer') %>
